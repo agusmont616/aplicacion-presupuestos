@@ -76,13 +76,12 @@ servicios sincronizan copiando: corrompe la base. Para compartir entre PCs, ver
 |---|---|---|
 | Catálogo | listo | listo |
 | Combos | listo | listo |
-| Clientes | listo | pendiente |
-| Presupuestos | listo | parcial |
-| Historial | listo | pendiente |
-| Ajustes | listo | pendiente |
-| Export Excel | listo | falta conectar el botón |
-| Export PDF | listo | falta conectar el botón |
-| Backups | listo | falta conectar el botón |
+| Clientes | listo | listo |
+| Presupuestos | listo | listo |
+| Ajustes | listo | listo |
+| Export Excel | listo | listo |
+| Export PDF | listo | listo |
+| Backups | listo | listo |
 
 Toda la capa de datos funciona. Lo que falta son pantallas.
 `src/renderer/src/features/catalogo/CatalogoPanel.jsx` está resuelto entero y
