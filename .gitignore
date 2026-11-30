@@ -16,3 +16,6 @@ backups/
 
 # Salida de /graphify: grafo, informe y cache. Se regenera solo.
 graphify-out/
+
+# Scripts de verificación sueltos
+.verif*.js
