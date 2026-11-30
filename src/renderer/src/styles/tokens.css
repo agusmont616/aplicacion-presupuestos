@@ -1,0 +1,47 @@
+/*
+  Tokens de diseño: todos los colores y medidas de la app, en un solo lugar.
+  Si mañana hay que cambiar el naranja de la marca, se cambia acá y listo.
+  Ningún componente debería escribir un color a mano.
+*/
+
+:root {
+  /* Fondos */
+  --fondo:          #121316;
+  --panel:          #1B1D21;
+  --panel-alto:     #222429;
+  --panel-hover:    #1F2126;
+  --borde:          #2E3138;
+
+  /* Texto */
+  --texto:          #EDEEF0;
+  --texto-suave:    #C7CAD1;
+  --texto-tenue:    #8B909A;
+  --texto-apagado:  #6C7079;
+  --placeholder:    #5C616B;
+
+  /* Marca y rubros */
+  --marca:          #FF7A1A;
+  --audio:          #FF7A1A;
+  --luces:          #B98CFF;
+  --pantallas:      #3FA9F5;
+  --estructura:     #8FA0AE;
+
+  /* Estados */
+  --ok:             #4CD787;
+  --ok-tenue:       #5C7C6C;
+  --error:          #E5484D;
+  --aviso:          #F5A623;
+
+  /* Tipografía */
+  --fuente-titulo:  'Barlow Condensed', 'Segoe UI', sans-serif;
+  --fuente-texto:   'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --fuente-datos:   'JetBrains Mono', 'Consolas', monospace;
+
+  /* Espaciado y formas */
+  --radio:          12px;
+  --radio-chico:    7px;
+  --gap:            16px;
+
+  /* Movimiento */
+  --transicion:     .15s ease;
+}

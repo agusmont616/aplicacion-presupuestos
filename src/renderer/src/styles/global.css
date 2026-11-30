@@ -1,0 +1,68 @@
+/*
+  Estilos base.
+
+  Las fuentes se declaran acá y los archivos van en src/assets/fonts.
+  Ver el README de esa carpeta: hay que descargarlas una vez.
+  Si todavía no las bajaste, la app usa la fuente del sistema y funciona igual.
+*/
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/BarlowCondensed-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* La barra de título de Electron ya no está: nada de seleccionar texto por accidente */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+
+h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 600; letter-spacing: .3px; }
+
+.datos { font-family: var(--fuente-datos); font-variant-numeric: tabular-nums; }
+
+::placeholder { color: var(--placeholder); }
+
+/* Foco visible con teclado, invisible con mouse: accesible sin ensuciar el diseño */
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3A3E46; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

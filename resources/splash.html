@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presupuestos de Eventos</title>
+<style>
+  /*
+    Splash sin React ni dependencias: HTML + CSS puro sobre el PNG del logo.
+    Por eso aparece casi instantáneo mientras la app real se carga atrás.
+
+    Las rutas de las imágenes son relativas y funcionan igual en desarrollo
+    (resources/splash.html junto a resources/logo/) que empaquetado, porque
+    electron-builder copia splash.html y logo/** al mismo nivel dentro de
+    process.resourcesPath.
+
+    TIEMPOS: se tocan solo en el bloque :root de acá abajo.
+  */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    /*
+      La entrada del icono y el barrido del texto comparten demora, duración
+      y curva: son UNA sola animación contada de dos maneras, así que los tres
+      valores tienen que ser los mismos o se desincronizan.
+
+      Para alargar o acortar todo, se cambia --duracion y nada más.
+
+      OJO: --demora + --duracion tiene que entrar dentro de
+      DURACION_MINIMA_SPLASH (src/main/index.js), o el splash se cierra con
+      el logo a medio entrar. Hoy: 150 + 1300 = 1450 ms contra 2000 ms.
+    */
+    --demora: 150ms;
+    --duracion: 1300ms;
+    --curva: cubic-bezier(.4,.05,.2,1);
+
+    /* El cartelito de abajo entra cuando las otras dos ya terminaron. */
+    --demora-marca: 1450ms;
+    --duracion-marca: 400ms;
+  }
+
+  body {
+    width: 100vw; height: 100vh;
+    display: grid; place-items: center;
+    background: transparent;
+    font-family: "Segoe UI", -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+  }
+
+  .caja {
+    width: 300px; padding: 40px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+    background: #16181C;
+    border: 1px solid #2E3138;
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.6);
+    animation: entrada .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes entrada {
+    from { opacity: 0; transform: scale(.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* El icono sube y se asienta mientras el texto se va revelando. */
+  .icono {
+    width: 108px; height: 108px;
+    display: block;
+    animation: asentar var(--duracion) var(--curva) var(--demora) both;
+  }
+  @keyframes asentar {
+    from { transform: translateY(14px) scale(.85); opacity: 0; }
+    25%  { opacity: 1; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  /*
+    El texto se revela de izquierda a derecha, haciendo de barra de carga.
+    El ancho va en una variable porque el cabezal se desplaza esa misma
+    distancia: si se tocan por separado, el borde deja de coincidir.
+  */
+  .texto {
+    --ancho: 190px;
+    position: relative;
+    width: var(--ancho);
+    line-height: 0;
+  }
+
+  .texto span {
+    display: block; width: 100%;
+    font-size: 20px; font-weight: 700; letter-spacing: 2px; white-space: nowrap;
+    line-height: 1.2; text-align: center; color: #EDEEF0;
+    clip-path: inset(0 100% 0 0);
+    animation: barrido var(--duracion) var(--curva) var(--demora) forwards;
+  }
+  @keyframes barrido {
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* La lucecita que va justo en el borde de lo revelado. */
+  .texto::after {
+    content: '';
+    position: absolute; top: -10%; bottom: -10%; left: 0;
+    width: 2px; border-radius: 2px;
+    background: #FF7A1A;
+    box-shadow: 0 0 12px 1px rgba(255,122,26,.9);
+    opacity: 0;
+    animation: cabezal var(--duracion) var(--curva) var(--demora) forwards;
+  }
+  @keyframes cabezal {
+    0%   { transform: translateX(0);            opacity: 0; }
+    12%  {                                      opacity: 1; }
+    88%  {                                      opacity: 1; }
+    100% { transform: translateX(var(--ancho)); opacity: 0; }
+  }
+
+  .marca {
+    font-size: 12px; letter-spacing: 6px; text-transform: uppercase;
+    color: #8B909A; font-weight: 600;
+    opacity: 0;
+    animation: aparecer var(--duracion-marca) ease var(--demora-marca) forwards;
+  }
+  @keyframes aparecer { to { opacity: 1; } }
+
+  /* Respetamos a quien tenga las animaciones desactivadas en el sistema */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .texto span { clip-path: inset(0 0 0 0); }
+    .texto::after { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="caja">
+    <img class="icono" src="logo/logo.png" alt="">
+
+    <div class="texto"><span>PRESUPUESTOS</span></div>
+  </div>
+</body>
+</html>

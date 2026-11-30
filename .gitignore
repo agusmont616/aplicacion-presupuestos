@@ -1,0 +1,18 @@
+node_modules/
+out/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+
+# Base de datos local. WAL deja además dos archivos al lado del .db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backups/
+
+# Salida de /graphify: grafo, informe y cache. Se regenera solo.
+graphify-out/

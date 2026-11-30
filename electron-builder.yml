@@ -1,0 +1,48 @@
+appId: app.presupuestos.eventos
+productName: Presupuestos de Eventos
+copyright: Copyright © 2026 Agustín Montaña Larralde
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - out/**/*
+  - package.json
+
+# Se copian tal cual dentro del instalador (el splash y el logo no pasan por el bundler).
+# icon.png va acá además de en win/mac/linux porque la ventana lo carga en
+# runtime para el icono de la barra de tareas (ver windows/mainWindow.js).
+extraResources:
+  - from: resources
+    to: .
+    filter:
+      - splash.html
+      - icon.png
+      - logo/**
+
+asarUnpack:
+  - "**/*.node" # better-sqlite3 es un módulo nativo y no puede ir empaquetado en el asar
+
+# Los tres apuntan al mismo PNG: electron-builder genera el .ico y el .icns
+# a partir de él. Un solo archivo que mantener en vez de tres formatos.
+win:
+  target: nsis
+  icon: resources/icon.png
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Presupuestos de Eventos
+
+mac:
+  target: dmg
+  icon: resources/icon.png
+  category: public.app-category.business
+
+linux:
+  target: AppImage
+  icon: resources/icon.png
+  category: Office

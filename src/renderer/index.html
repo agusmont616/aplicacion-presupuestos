@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Presupuestos de Eventos</title>
+    <!--
+      Content Security Policy: la app no carga nada de internet.
+      Por eso las fuentes van autoalojadas en src/assets/fonts (ver README ahí):
+      si se cargaran de Google Fonts, sin conexión la tipografía se rompería.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
